@@ -1,0 +1,22 @@
+{
+  "peak": 27.39,
+  "peak_ci": [
+    26.4,
+    28.84
+  ],
+  "share_of_draws_with_peak": 0.989,
+  "anchor": 25.1,
+  "temp_range": [
+    14.2,
+    29.4
+  ],
+  "n_obs": 1210374,
+  "paper": {
+    "peak": 27.8,
+    "peak_ci": [
+      26.9,
+      29.4
+    ],
+    "anchor": 24.5
+  }
+}
