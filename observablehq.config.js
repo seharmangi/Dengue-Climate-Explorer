@@ -7,7 +7,8 @@ export default {
   pages: [
     {name: "Where dengue is common", path: "/map"},
     {name: "How warm is too warm?", path: "/temperature"},
-    {name: "Does rain matter too?", path: "/rainfall"}
+    {name: "Does rain matter too?", path: "/rainfall"},
+    {name: "Methods & limitations", path: "/methods"}
   ],
 
   head: '<link rel="icon" href="observable.png" type="image/png" sizes="32x32">',
