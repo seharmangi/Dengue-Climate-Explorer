@@ -1,49 +1,6 @@
----
-title: Does rain matter too?
----
+# Does rain matter too?
 
-<style>
-  /* The rainy header banner */
-  .rain-hero {
-    position: relative;
-    overflow: hidden;
-    border-radius: 12px;
-    padding: 2.5rem 2rem;
-    margin: 0 0 2rem;
-    background: linear-gradient(180deg, #23313f 0%, #34607a 60%, #4f8aa3 100%);
-  }
-  .rain-hero h1 { color: white; margin: 0 0 0.5rem; position: relative; z-index: 1; max-width: none; }
-  .rain-hero p { color: #e3f0f6; position: relative; z-index: 1; max-width: 60ch; margin: 0; }
-
-  /* One raindrop: a thin line that fades in at the bottom */
-  .rain-hero .drop {
-    position: absolute;
-    top: -30px;
-    width: 1.5px;
-    height: 18px;
-    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.75));
-    animation: fall linear infinite;
-  }
-  @keyframes fall { to { transform: translateY(320px); } }
-
-  /* Readers who asked their computer for less motion get still drops */
-  @media (prefers-reduced-motion: reduce) {
-    .rain-hero .drop { animation: none; opacity: 0.35; }
-  }
-</style>
-
-```js
-// 70 raindrops, spread across the banner, each falling at its own speed
-const drops = Array.from({length: 70}, (_, i) => html`<span class="drop" style=${
-  `left:${(i * 37) % 100}%; animation-delay:${((i * 0.13) % 2).toFixed(2)}s; animation-duration:${(0.7 + (i % 5) * 0.15).toFixed(2)}s`
-}></span>`);
-```
-
-<div class="rain-hero">
-  ${drops}
-  <h1>Does rain matter too?</h1>
-  <p>The model also includes rainfall, so that rainy months are not mistaken for warm months. Rain enters as a straight line, one effect for each of the three months before, as in the paper.</p>
-</div>
+Rain is in the model so that rainy months are not mistaken for warm months. It enters as a straight line, one effect for each of the three months before, as in the paper.
 
 ```js
 const byLag = FileAttachment("data/rainfall_by_lag.csv").csv({typed: true});
@@ -52,8 +9,7 @@ const rsum = FileAttachment("data/rainfall_summary.json").json();
 ```
 
 ```js
-// The rain page's colour: a deep teal, like water
-const water = "#0a8f94";
+const water = "#0a8f94";   // the rain colour: a deep teal
 const pct = d3.format("+.1%");
 ```
 
@@ -82,6 +38,20 @@ Each dot is the best estimate; the line through it is the 95% range. Rain **one 
 
 ## Dry months and wet months
 
+Move the slider to choose how rainy the months before are.
+
+```js
+// The slider: starts at the typical rainfall where dengue occurs
+const r = view(Inputs.range(rsum.rain_range, {step: 0.1, value: rsum.typical_rain, label: "Rainfall (mm per day)"}));
+```
+
+```js
+// The point on the curve closest to the slider
+const rp = rainCurve.reduce((a, b) => (Math.abs(b.rain - r) < Math.abs(a.rain - r) ? b : a));
+```
+
+When the three months before have **${r.toFixed(1)} mm of rain per day** (typical: ${rsum.typical_rain}), dengue is about **${d3.format("+.0%")(rp.relative - 1)}** compared with a typical month (95% range ${d3.format("+.0%")(rp.relative_lo - 1)} to ${d3.format("+.0%")(rp.relative_hi - 1)}).
+
 ```js
 Plot.plot({
   width,
@@ -94,6 +64,8 @@ Plot.plot({
     Plot.ruleY([1], {strokeOpacity: 0.4}),
     Plot.line(rainCurve, {x: "rain", y: "relative", stroke: water, strokeWidth: 2.5}),
     Plot.ruleX([rsum.typical_rain], {strokeOpacity: 0.5, strokeDasharray: "3 3"}),
+    Plot.ruleX([r], {strokeOpacity: 0.5}),
+    Plot.dot([rp], {x: "rain", y: "relative", r: 6, fill: water, stroke: "white", strokeWidth: 2}),
     Plot.tip(rainCurve, Plot.pointerX({x: "rain", y: "relative",
       title: (d) => `${d.rain.toFixed(1)} mm/day\n${d.relative.toFixed(2)}× a typical month`}))
   ]
