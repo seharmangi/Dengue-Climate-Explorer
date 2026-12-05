@@ -42,9 +42,9 @@ function countryMap(width) {
     projection: {type: "equal-earth", domain: {type: "MultiPoint", coordinates: [[-100, -35], [135, 27]]}, inset: 10},
     color: {type: "log", scheme: "reds", legend: true, label: "Average dengue cases per 100,000 people per year"},
     marks: [
-      Plot.geo(countries, {fill: "#e8e6e1", stroke: "white", strokeWidth: 0.5}),
+      Plot.geo(countries, {fill: "var(--theme-foreground-faintest)", stroke: "var(--theme-background)", strokeWidth: 0.5}),
       Plot.geo(dengue, {fill: (f) => byId.get(+f.id).annual_incidence, stroke: "#999", strokeWidth: 0.5}),
-      Plot.geo(selectedShape, {stroke: "black", strokeWidth: 2}),
+      Plot.geo(selectedShape, {stroke: "currentColor", strokeWidth: 2}),
       Plot.tip(dengue, Plot.pointer(Plot.geoCentroid({
         title: (f) => {
           const d = byId.get(+f.id);
@@ -84,6 +84,8 @@ function countrySeries(width) {
   });
 }
 ```
+
+<p class="note">Some data sources report case counts with decimals, probably adjusted by the original providers; totals are shown as provided.</p>
 
 <div>${countryInput}</div>
 
