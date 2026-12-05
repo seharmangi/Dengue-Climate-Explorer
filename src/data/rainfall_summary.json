@@ -1,0 +1,12 @@
+{
+  "typical_rain": 5.5,
+  "rain_range": [
+    0.0,
+    14.7
+  ],
+  "combined_effect_per_mm": 0.02806,
+  "combined_effect_ci": [
+    -0.00479,
+    0.06199
+  ]
+}
