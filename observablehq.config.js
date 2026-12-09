@@ -1,10 +1,10 @@
-// See https://observablehq.com/framework/config for documentation.
 // Site settings: https://observablehq.com/framework/config
 export default {
   title: "Dengue & a warming climate",
 
   // The pages listed in the sidebar on the left, in reading order
   pages: [
+    {name: "★ Story (new)", path: "/story"},
     {name: "Where dengue is common", path: "/map"},
     {name: "How warm is too warm?", path: "/temperature"},
     {name: "Does rain matter too?", path: "/rainfall"},
@@ -16,4 +16,4 @@ export default {
   sidebar: true,   // the page list on the left
   toc: false,      // no "Contents" box on the right
   pager: true      // "Next page" links at the bottom of each page
-}; 
+};
