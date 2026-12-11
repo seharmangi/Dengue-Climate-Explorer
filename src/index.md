@@ -91,11 +91,11 @@ const cool18 = nearest(curve, "temp", 18);
 ```
 
 <nav class="story-nav">
-  <a href="#where">Where Dengue is</a>
-  <a href="#peak">Peak Temperature</a>
-  <a href="#cool">Cool Places</a>
+  <a href="#where">Where dengue is</a>
+  <a href="#peak">Peak temperature</a>
+  <a href="#cool">Cool places</a>
   <a href="#rain">Rain</a>
-  <a href="#paper">What else the Paper Found</a>
+  <a href="#paper">What else the paper found</a>
   <a href="#methods">Methods</a>
   <span style="margin-left: auto;">Following: <b>${selectedName}</b></span>
 </nav>
@@ -125,7 +125,7 @@ const cool18 = nearest(curve, "temp", 18);
 <section id="where" class="story-section">
 <p class="kicker">The data</p>
 
-## Where dengue is
+## Where Dengue is
 
 <div class="grid grid-cols-3">
   <div class="grid-colspan-2">
