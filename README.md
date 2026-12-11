@@ -1,4 +1,4 @@
-# Dengue & a warming climate
+# Dengue and a Warming Climate
 
 An interactive, partial reproduction of **Childs et al. (2025)**, [*Climate warming is expanding dengue burden in the Americas and Asia*](https://doi.org/10.1073/pnas.2512350122) (PNAS), built from the authors' public data, which covers 17 (publicly available data) of the paper's 21 countries. This project is a work in progress.
 
