@@ -1,5 +1,5 @@
 ---
-title: Dengue & a warming climate
+title: Dengue and a Warming Climate
 toc: false
 ---
 
@@ -91,18 +91,18 @@ const cool18 = nearest(curve, "temp", 18);
 ```
 
 <nav class="story-nav">
-  <a href="#where">Where dengue is</a>
-  <a href="#peak">Peak temperature</a>
-  <a href="#cool">Cool places</a>
+  <a href="#where">Where Dengue is</a>
+  <a href="#peak">Peak Temperature</a>
+  <a href="#cool">Cool Places</a>
   <a href="#rain">Rain</a>
-  <a href="#paper">What else the paper found</a>
+  <a href="#paper">What else the Paper Found</a>
   <a href="#methods">Methods</a>
   <span style="margin-left: auto;">Following: <b>${selectedName}</b></span>
 </nav>
 
 # How much warmer is too warm for dengue?
 
-<p class="summary">Dengue spreads most around <b>${tsum.peak.toFixed(1)} °C</b>. Below that, every extra degree brings more dengue, and the cooler a place is, the bigger the jump. This page reproduces the central findings of <a href="https://doi.org/10.1073/pnas.2512350122">Childs et al. (2025, <i>PNAS</i>)</a> from the authors' public data, one finding at a time.</p>
+<p class="summary">Dengue spreads most around <b>${tsum.peak.toFixed(1)} °C</b>. Below that, every extra degree brings more dengue, and the cooler a place is, the bigger the jump. This page reproduces the central findings of <a href="https://doi.org/10.1073/pnas.2512350122">Childs et al. (2025, <i>PNAS</i>)</a> from the authors' public data, one finding at a time. That data covers <b>17 of the paper's 21 countries</b> (the other sources don't allow re-sharing), which is the main reason some numbers here differ slightly from the paper's.</p>
 
 <div class="grid grid-cols-3">
   <div class="card">
@@ -468,17 +468,17 @@ Plot.plot({
   <div class="card">
     <h2>Already due to warming</h2>
     <span class="big" style="color: #f47230">18%</span>
-    <p>of dengue in the study countries (95% range 11–27%), and 30–40% in cooler places such as Bolivia, Peru and Mexico.</p>
+    <p>of current dengue across the paper's 21 countries (95% range 11–27%), and 30–40% in cooler areas of Bolivia, Peru, Mexico, Brazil and Colombia.</p>
   </div>
   <div class="card">
     <h2>By 2040–2059</h2>
     <span class="big" style="color: #f47230">+49% to +76%</span>
-    <p>more dengue from temperature alone, under low- and high-emission scenarios.</p>
+    <p>more dengue across the 21 countries from temperature alone, under low- and high-emission scenarios.</p>
   </div>
   <div class="card">
     <h2>People at highest risk</h2>
     <span class="big" style="color: #f47230">262 million</span>
-    <p>live where dengue could more than double under the high-emission scenario.</p>
+    <p>people in the 21 countries live where dengue is expected to more than double by mid-century under the high-emission scenario.</p>
   </div>
 </div>
 </section>
@@ -497,7 +497,7 @@ This site is a **partial reproduction** of Childs et al. (2025): the authors' me
 |---|---|---|
 | Countries | 21 | 17 (the other 4 cannot be shared by their data providers) |
 | Regions | 6,639 | 5,445 (82%) |
-| Region-months | about 1.4 million | 1,210,374 |
+| Region-months | 1,407,366 | 1,210,374 |
 | Model | Poisson, fixed effects, cubic in temperature, lags 1–3 | same |
 | Software | R (`fixest`) | Python (`pyfixest`) |
 | Peak temperature | 27.8 °C (26.9–29.4) | 27.4 °C (26.4–28.8) |
@@ -524,7 +524,7 @@ For region *i* in month *t*, expected dengue incidence depends on temperature an
 <details class="methods">
 <summary>How this differs from the paper</summary>
 
-- **Fewer countries.** Mexico, Peru and Colombia, cooler countries the paper discusses, are not in the public data, so there is less information about cool places, and Brazil makes up most of the data.
+- **Fewer countries.** The public data covers 17 of the paper's 21 countries, because some original sources restrict further sharing. The missing four are Colombia, the Dominican Republic, Mexico and Peru. Colombia, Mexico and Peru have the cooler regions the paper highlights, so there is less information about cool places here, and Brazil makes up most of the data.
 - **Peak uncertainty.** The paper refits the model on countries drawn at random (a block bootstrap). Here, the range comes from 2,000 draws of the coefficients from their estimated uncertainty. A bootstrap is planned.
 - **Typical temperature.** The curve is anchored at ${tsum.anchor} °C (paper: ${tsum.paper.anchor} °C), the population-weighted average where dengue occurs; it is warmer because the cooler countries are missing.
 - **Country-level summaries.** The map and the warming chart use country averages calculated for this site; the paper works region by region.
@@ -545,9 +545,9 @@ For region *i* in month *t*, expected dengue incidence depends on temperature an
 <summary>Sources</summary>
 
 - Paper: Childs, M. L., Lyberger, K., Harris, M. J., Burke, M., & Mordecai, E. A. (2025). Climate warming is expanding dengue burden in the Americas and Asia. *PNAS* 122(37). [doi.org/10.1073/pnas.2512350122](https://doi.org/10.1073/pnas.2512350122)
-- Data: the authors' public data, [doi.org/10.5281/zenodo.16883975](https://doi.org/10.5281/zenodo.16883975)
+- Data: the authors' public data, [doi.org/10.5281/zenodo.16883976](https://doi.org/10.5281/zenodo.16883976)
 - Authors' code: [github.com/marissachilds/global-dengue-temperature](https://github.com/marissachilds/global-dengue-temperature)
-- This site's code: [github.com/seharmangi/dengue-climate-explorer](https://github.com/seharmangi/dengue-climate-explorer)
+- This site's code: [github.com/seharmangi/Dengue-Climate-Explorer](https://github.com/seharmangi/Dengue-Climate-Explorer)
 
 </details>
 
