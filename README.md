@@ -2,7 +2,7 @@
 
 An interactive reproduction of **Childs et al. (2025)**, *Climate warming is expanding dengue burden in the Americas and Asia* (PNAS), built from the authors' public data.
 
-**Live site:** *(link added after publishing)*
+**Live site:** *https://seharmangi.github.io/Dengue-Climate-Explorer/*
 
 ## Result
 
