@@ -1,6 +1,6 @@
 # Dengue & a warming climate
 
-An interactive reproduction of **Childs et al. (2025)**, *Climate warming is expanding dengue burden in the Americas and Asia* (PNAS), built from the authors' public data.
+An interactive, partial reproduction of **Childs et al. (2025)**, [*Climate warming is expanding dengue burden in the Americas and Asia*](https://doi.org/10.1073/pnas.2512350122) (PNAS), built from the authors' public data, which covers 17 (publicly available data) of the paper's 21 countries. This project is a work in progress.
 
 **Live site:** *https://seharmangi.github.io/Dengue-Climate-Explorer/*
 
@@ -34,23 +34,7 @@ The model mirrors the authors' R code (`10_fit_main.R`) using [pyfixest](https:/
 
 ## Run it yourself
 
-1. Download the authors' data from [Zenodo](https://doi.org/10.5281/zenodo.16883975) and unzip it into a folder `data/data/` **next to** this project (not inside it).
-2. Python 3.11+:
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-   pip install -r requirements.txt
-   python analysis/01_country_summary.py
-   python analysis/02_prepare_model_data.py
-   python analysis/03_fit_main_model.py
-   python analysis/04_temperature_curve.py
-   python analysis/05_rainfall_response.py
-   ```
-3. Node.js 18+:
-   ```bash
-   npm install
-   npm run dev          # preview at http://127.0.0.1:3000
-   ```
+Step-by-step instructions are coming soon. The analysis scripts are in `analysis/` and the website is in `src/`.
 
 ## Credits
 
