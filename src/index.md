@@ -130,7 +130,7 @@ const cool18 = nearest(curve, "temp", 18);
 <section id="where" class="story-section">
 <p class="kicker">The data</p>
 
-## Where Dengue is
+## Where dengue is
 
 <div class="grid grid-cols-3">
   <div class="grid-colspan-2">
