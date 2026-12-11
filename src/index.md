@@ -7,7 +7,9 @@ toc: false
 <style>
   /* The title uses the full width instead of wrapping early */
   h1 { max-width: none; }
-  h1 + .summary { margin-top: 1.25rem; }
+
+  /* Site title at the very top, above the section bar */
+  .site-title { font-size: 1.4rem; font-weight: 700; margin: 0 0 0.5rem; }
 
   /* Map colours: light blue sea and soft land, with darker versions in dark mode */
   :root { --ocean: #dcebf5; --land: #f1eee8; --land-border: #ffffff; }
@@ -91,6 +93,8 @@ const isBeyond = (d) => String(d.beyond_data).toLowerCase() === "true";
 const cool18 = nearest(curve, "temp", 18);
 ```
 
+<p class="site-title">Dengue and a Warming Climate</p>
+
 <nav class="story-nav">
   <a href="#where">Where dengue is</a>
   <a href="#peak">Peak temperature</a>
@@ -103,7 +107,7 @@ const cool18 = nearest(curve, "temp", 18);
 
 # How much warmer is too warm for dengue?
 
-<p class="summary">Dengue spreads most around <b>${tsum.peak.toFixed(1)} °C</b>. Below that, every extra degree brings more dengue, and the cooler a place is, the bigger the jump. This page reproduces the central findings of <a href="https://doi.org/10.1073/pnas.2512350122">Childs et al. (2025, <i>PNAS</i>)</a> from the authors' public data, one finding at a time. That data covers <b>17 of the paper's 21 countries</b> (the other sources don't allow re-sharing), which is the main reason some numbers here differ slightly from the paper's.</p>
+<p class="summary" style="margin-top: 1.5rem;">Dengue spreads most around <b>${tsum.peak.toFixed(1)} °C</b>. Below that, every extra degree brings more dengue, and the cooler a place is, the bigger the jump. This page reproduces the central findings of <a href="https://doi.org/10.1073/pnas.2512350122">Childs et al. (2025, <i>PNAS</i>)</a> from the authors' public data, one finding at a time. That data covers <b>17 of the paper's 21 countries</b> (the other sources don't allow re-sharing), which is the main reason some numbers here differ slightly from the paper's.</p>
 
 <div class="grid grid-cols-3">
   <div class="card">
