@@ -7,6 +7,7 @@ toc: false
 <style>
   /* The title uses the full width instead of wrapping early */
   h1 { max-width: none; }
+  h1 + .summary { margin-top: 1.25rem; }
 
   /* Map colours: light blue sea and soft land, with darker versions in dark mode */
   :root { --ocean: #dcebf5; --land: #f1eee8; --land-border: #ffffff; }
