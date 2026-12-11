@@ -3,7 +3,6 @@ title: Dengue and a Warming Climate
 toc: false
 ---
 
-
 <style>
   /* The title uses the full width instead of wrapping early */
   h1 { max-width: none; }
@@ -97,11 +96,11 @@ const cool18 = nearest(curve, "temp", 18);
 
 <nav class="story-nav">
   <a href="#where">Where dengue is</a>
-  <a href="#peak">Peak temperature</a>
-  <a href="#cool">Cool places</a>
-  <a href="#rain">Rain</a>
+  <a href="#peak">Dengue peaks around 27 °C</a>
+  <a href="#cool">Warming hurts cool places most</a>
+  <a href="#rain">Rain matters, but less</a>
   <a href="#paper">What else the paper found</a>
-  <a href="#methods">Methods</a>
+  <a href="#methods">Methods &amp; limitations</a>
   <span style="margin-left: auto;">Following: <b>${selectedName}</b></span>
 </nav>
 
