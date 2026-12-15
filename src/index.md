@@ -292,7 +292,7 @@ Plot.plot({
 })
 ```
 
-<p class="note">Blue: this reproduction, with its 95% band. Orange: the paper's peak. The grey line marks the selected country's typical month. The curve is drawn only where there is plenty of data (the 1st to 99th percentile of temperatures).</p>
+<p class="note">Blue: this reproduction, with its 95% band. Orange: the paper's peak. The grey line marks the selected country's typical month. The curve is drawn only where there is plenty of data (the 1st to 99th percentile of temperatures). "One more degree" here is the slope of the curve; the note under "Warming hurts cool places most" explains how it compares with the paper's Eq. 6.</p>
 </section>
 
 <section id="cool" class="story-section">
@@ -350,6 +350,10 @@ const atWarming = warmingData
   .map((d) => ({...d, ...climate.find((c) => c.country === d.country)}))
   .sort((a, b) => d3.ascending(a.mean_temp, b.mean_temp));
 const mine = atWarming.find((d) => d.country === country.country);
+
+// The selected country's +1 °C, counted both ways (for the note under the bars)
+const oneDegreeExact = warmingData.find((d) => d.country === country.country && Math.abs(d.warming - 1) < 0.01);
+const oneDegreeSlope = nearest(curve, "temp", countryClimate.mean_temp).plus_one_degree;
 ```
 
 <p class="live">With <b>${warming.toFixed(1)} °C</b> of warming, dengue in ${country.name} (typical month ${mine.mean_temp.toFixed(1)} °C) would change by about <b>${pct0(mine.effect)}</b> (95% range ${pct0(mine.effect_lo)} to ${pct0(mine.effect_hi)})${isBeyond(mine) ? ", but this pushes it beyond the temperatures in the data, so treat it with caution" : ""}.</p>
@@ -378,6 +382,8 @@ Plot.plot({
 ```
 
 <p class="note">Countries are sorted from coolest (top) to warmest. Faded bars: the warming pushes that country beyond the temperatures in the data. A simple illustration at each country's typical temperature, using the paper's formula (Eq. 6); the paper itself works region by region and month by month.</p>
+
+<p class="note"><b>Why "one more degree" can show two numbers.</b> The temperature curve and the dots above use the curve's slope at a country's typical temperature: how fast dengue is changing at exactly that point. The bars use the paper's Eq. 6: the change over a whole degree, from that temperature to one degree warmer. Because the curve flattens as it warms, the whole-degree change is a little smaller. For ${country.name}: <b>${pct0(oneDegreeSlope)}</b> by the slope, <b>${pct0(oneDegreeExact.effect)}</b> over a whole degree.</p>
 </section>
 
 <section id="rain" class="story-section">
